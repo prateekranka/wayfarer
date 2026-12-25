@@ -1,5 +1,21 @@
 import type { E2EConfig, StepExecutor } from 'e2e';
 import { mobile } from '@e2e-dev/mobile';
+import { existsSync, readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+
+// Each booted simulator takes gigabytes of memory. On a Mac with a sim-guard pool, use one
+// of its shared simulators instead of booting another. Other Macs can name any simulator.
+function testDevice(): string {
+  const udid = process.env.WAYFARER_TEST_DEVICE?.trim();
+  const pool = `${homedir()}/.config/sim-guard/pool`;
+  const acquire = '~/.claude/skills/sim-guard/sim-guard.sh acquire';
+  if (!udid) throw new Error(`Set WAYFARER_TEST_DEVICE to a simulator UDID. With sim-guard, get one from: ${acquire}`);
+  const physical = /^[0-9A-F]{8}-[0-9A-F]{16}$/i.test(udid);
+  if (!physical && existsSync(pool) && !readFileSync(pool, 'utf8').toUpperCase().includes(udid.toUpperCase())) {
+    throw new Error(`WAYFARER_TEST_DEVICE=${udid} is not in ${pool}. Get a simulator from: ${acquire}`);
+  }
+  return udid;
+}
 
 // The native multiline field has an internal scroll bar that the mobile
 // engine's fill hit-test treats as an overlay. Use e2e's recorded keyboard
@@ -21,7 +37,7 @@ const referenceKeyboard: StepExecutor = {
 export default {
   targets: [{
     name: 'iphone',
-    engine: mobile({ platform: 'ios', device: process.env.WAYFARER_TEST_DEVICE ?? '087CF025-E3C7-48D6-B2B8-292DDDC39B50', session: process.env.WAYFARER_TEST_SESSION ?? 'wayfarer-native', settle: false, transition: 750 }),
+    engine: mobile({ platform: 'ios', device: testDevice(), session: process.env.WAYFARER_TEST_SESSION ?? 'wayfarer-native', settle: false, transition: 750 }),
     app: {
       bundleId: 'com.prateek.wayfarer',
       appPath: process.env.WAYFARER_USE_INSTALLED === '1' ? undefined : process.env.WAYFARER_APP_PATH ?? './work/DerivedData/Build/Products/Debug-iphonesimulator/Wayfarer.app',
