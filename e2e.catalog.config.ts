@@ -22,11 +22,12 @@ const catalogRecorder: StepExecutor = {
 };
 
 // A disposable QA identity preserves the installed consumer app and its data.
+// The base config has already checked WAYFARER_TEST_DEVICE.
 export default {
   ...base,
   targets: [{
     name: 'catalog-iphone-18-pro-max',
-    engine: mobile({ platform: 'ios', device: '8374D63E-FE43-43D4-B05A-9926E3D96D68', session: 'wayfarer-catalog', settle: false, transition: 750 }),
+    engine: mobile({ platform: 'ios', device: process.env.WAYFARER_TEST_DEVICE!, session: 'wayfarer-catalog', settle: false, transition: 750 }),
     app: {
       bundleId: 'com.prateek.wayfarer.breakui',
       appPath: './work/evidence/wayfarer-break-ui/20261006T201845Z.JjND42/DerivedData/Build/Products/Debug-iphonesimulator/Wayfarer.app',

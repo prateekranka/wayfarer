@@ -192,10 +192,10 @@ All native app behavior tests use [TesterArmy e2e](https://github.com/tester-arm
 
 ```sh
 npm ci
-npx e2e run tests/montage.e2e.ts
+WAYFARER_TEST_DEVICE=<simulator-UDID> npx e2e run tests/montage.e2e.ts
 ```
 
-Build the simulator app first. The configuration points to `work/DerivedData/Build/Products/Debug-iphonesimulator/Wayfarer.app` and names the current simulator explicitly. Set `WAYFARER_APP_PATH` to use a different build. Change the device entry when using another already-booted target. The `wayfarer-native` session name prevents a different project from sharing the same default session. Use an exclusive device for complete workflow runs. See the TesterArmy e2e documentation before adding or running app-flow tests. Generated test output is ignored by Git.
+Build the simulator app first. The configuration points to `work/DerivedData/Build/Products/Debug-iphonesimulator/Wayfarer.app` and needs `WAYFARER_TEST_DEVICE`. On a Mac with a sim-guard pool, only its shared simulators and physical devices are accepted. Set `WAYFARER_APP_PATH` to use a different build. The `wayfarer-native` session name prevents a different project from sharing the same default session. Use an exclusive device for complete workflow runs. See the TesterArmy e2e documentation before adding or running app-flow tests. Generated test output is ignored by Git.
 
 Screenshots are enabled in the tests. Automatic video recording is off by default. With multiple booted simulators, the current e2e mobile engine can start recording before the test binds its app session to the selected device. For a recording, use a preinstalled app and a configuration without `appPath`, then pass `--video on`. Keep the device entry explicit.
 
@@ -232,4 +232,4 @@ In Debug builds, Project options → Editing decisions shows processing times, s
 
 ## Visual redesign
 
-The Screening Room redesign uses adaptive colors, trip imagery, simpler setup, and horizontally paged edits. See [REDESIGN_VERIFICATION.md](docs/REDESIGN_VERIFICATION.md) for the build, native e2e results, screenshots, and review limits. Set `WAYFARER_TEST_DEVICE` to target a specific already-booted simulator without changing the default configuration.
+The Screening Room redesign uses adaptive colors, trip imagery, simpler setup, and horizontally paged edits. See [REDESIGN_VERIFICATION.md](docs/REDESIGN_VERIFICATION.md) for the build, native e2e results, screenshots, and review limits.
